@@ -40,12 +40,7 @@
         <div id="catalog-body">
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-          <input id="search" type="search" name="receita" autocomplete="off" placeholder="Buscar drink ou ingrediente" aria-label="Buscar drink ou ingrediente">
-        </div>
-        <div class="filter-row">
-          <label class="sr-only" for="category">Filtrar por bebida</label>
-          <select id="category"><option value="Todos">Todas as bebidas</option><option>Vodka</option><option>Gin</option><option>Rum</option><option>Caipirinhas</option><option>Outros</option></select>
-          <button type="button" id="favorites-filter" class="icon-button" aria-label="Mostrar favoritos" aria-pressed="false" title="Mostrar favoritos"></button>
+          <input id="search" type="search" name="receita" autocomplete="off" placeholder="Buscar pelo nome do drink" aria-label="Buscar pelo nome do drink">
         </div>
         <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
         <div class="recipe-list" id="recipe-list"></div>
@@ -53,6 +48,7 @@
         </div>
       </aside>
       <article class="recipe" id="recipe" aria-label="Receita selecionada"></article>
+      <section class="recipe" id="selection-empty" hidden><h2>Escolha um drink</h2><p class="recipe-subtitle">Selecione um resultado na lista para consultar a receita.</p></section>
     </div>
     <noscript><p>Consulte as receitas abaixo. Ative o JavaScript para usar a busca e o preparo guiado.</p><div class="fallback"><!-- FALLBACK --></div></noscript>
     <p id="load-error" hidden>Não foi possível abrir as receitas. <a href="receitas.md">Consultar o caderno de receitas</a>.</p>

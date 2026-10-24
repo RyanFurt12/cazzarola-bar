@@ -4,9 +4,11 @@ const plain = text => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*
 function readRecipe(section) {
   const ingredients = section.match(/### Ingredientes\s*\n([\s\S]*?)(?=\n###|$)/)?.[1] ?? '';
   const preparation = section.match(/### Modo de preparo\s*\n([\s\S]*?)(?=\n###|\nObservação:|$)/)?.[1] ?? '';
+  const warnings = section.match(/### Avisos\s*\n([\s\S]*?)(?=\n###|$)/)?.[1] ?? '';
   return {
     ingredients: [...ingredients.matchAll(/^- (.+)$/gm)].map(m => plain(m[1])),
-    steps: [...preparation.matchAll(/^\d+\. (.+)$/gm)].map(m => plain(m[1]))
+    steps: [...preparation.matchAll(/^\d+\. (.+)$/gm)].map(m => plain(m[1])),
+    notes: [...warnings.matchAll(/^- ([^:]+): (.+)$/gm)].map(m => ({title:plain(m[1]),text:plain(m[2])}))
   };
 }
 
@@ -15,7 +17,8 @@ export function parseRecipes(md) {
   const base = sections.get('receitas-base') ?? '';
   const variantSpirits = new Map([...base.matchAll(/^\| ([^|]+) \| ([^|]+) \|$/gm)].map(m => [slug(m[1].trim()), m[2].trim()]));
   const variants = [...base.matchAll(/^  - ([^:]+): (.+)$/gm)].map(m => ({name:m[1],text:plain(m[2]).replace(/\.$/, '')}));
-  const baseSteps = [...(base.split('#### Modo de preparo')[1]?.split('### Xarope')[0] ?? '').matchAll(/^\d+\. (.+)$/gm)].map(m => plain(m[1]));
+  const baseRecipe = readRecipe((base.split('### Caipirinhas e variantes')[1]?.split('### Xarope')[0] ?? '').replace(/#### /g, '### '));
+  const baseSteps = baseRecipe.steps;
   const spiritAmount = base.match(/^- 1 dose da bebida correspondente \(([^)]+)\)/m)?.[1];
   const syrupAmount = base.match(/^- ([\d]+ ml) de \[xarope de açúcar\]/m)?.[1];
   const drinks = [...md.matchAll(/^\| (\d+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$/gm)].map(m => {
@@ -27,8 +30,13 @@ export function parseRecipes(md) {
       if (!spiritAmount || !syrupAmount || !baseSteps.length) throw new Error('Receita base incompleta.');
       const maracuja = id === 'maracujack';
       fruitOptions = variants.filter(v => maracuja ? v.name === 'Maracujack' : ['Só limão', 'Morango com limão'].includes(v.name)).sort((a,b) => (a.name === 'Só limão' ? -1 : b.name === 'Só limão' ? 1 : 0));
+      fruitOptions = fruitOptions.map(option => ({...option, steps:baseSteps.map(step => step
+        .replace('as frutas da versão escolhida', option.text)
+        .replace('a dose da bebida correspondente', `${spiritAmount} de ${spirit}`)
+        .replace('o xarope de açúcar', `${syrupAmount} de xarope de açúcar`))}));
       recipe.ingredients = [`${spiritAmount} de ${spirit}`, fruitOptions[0]?.text ?? 'Fruta: quantidade a informar', `${syrupAmount} de xarope de açúcar`, 'Gelo para encher a coqueteleira'];
-      recipe.steps = baseSteps;
+      recipe.steps = fruitOptions[0]?.steps ?? baseSteps;
+      recipe.notes = baseRecipe.notes;
     }
     const baseName = spirit ?? ({frozen:'Vodka','daiquiri-de-morango':'Rum','sex-on-the-beach':'Vodka','gin-tonica':'Gin','gin-tropical':'Gin',mojito:'Rum',negroni:'Gin','moscow-mule':'Vodka',margarita:'Tequila','cuba-libre':'Rum'})[id];
     const technique = id === 'frozen' ? 'Liquidificador' : ['gin-tonica','gin-tropical','negroni','moscow-mule'].includes(id) ? 'Direto no copo' : 'Coqueteleira';

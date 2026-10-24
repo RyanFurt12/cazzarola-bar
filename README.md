@@ -40,11 +40,13 @@ Executar `npm run build` e servir a pasta `dist/` em uma hospedagem estática. N
 
 ## Uso
 
-- Busca por nome, bebida ou ingrediente, sem exigir acentos.
-- Filtro por bebida e favoritos salvos neste navegador.
+- Busca pelo nome do drink, sem exigir acentos.
+- Drinks favoritos marcados com estrela e salvos neste navegador.
 - Medidas e etapas das receitas fornecidas, com versões só de limão ou morango com limão nas caipirinhas.
 - Checklist de ingredientes e preparo guiado com avanço, retorno e reinício.
-- Link direto de cada receita e filtros na URL, com suporte ao histórico do navegador.
+- Link direto de cada receita e busca na URL, com suporte ao histórico do navegador.
+- Medidas nas etapas de preparo e avisos centralizados no Markdown, exibidos na consulta e no modo guiado.
+- Uso do gelo da coqueteleira ao transferir os drinks para o copo e notas de guarnição a gosto.
 - No celular, a lista recolhe ao escolher um drink; o preparo guiado aparece antes dos ingredientes.
 - Receitas disponíveis também sem JavaScript e para baixar em Markdown.
 

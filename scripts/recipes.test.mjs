@@ -23,7 +23,7 @@ test('aplica a base às variantes sem inventar as quantidades de fruta',()=>{
 });
 test('conserva as instruções específicas e separa a receita do xarope',()=>{
   assert.equal(find('frozen').ingredients[0],'1 dose de vodka (60 ml)');
-  assert.equal(find('frozen').steps[0],'Bater todos os ingredientes no liquidificador.');
+  assert.match(find('frozen').steps[0],/60 ml de vodka.*350 g de morango.*500 ml de água.*Bater tudo/);
   assert.ok(find('sex-on-the-beach').ingredients.includes('20 ml de suco de pêssego'));
   assert.equal(find('mojito').steps.length,8);
   assert.match(find('mojito').steps[0],/sem girar/);
@@ -31,10 +31,34 @@ test('conserva as instruções específicas e separa a receita do xarope',()=>{
   assert.deepEqual(find('xarope-de-acucar').ingredients,['1 kg de açúcar','750 ml de água']);
   assert.equal(find('xarope-de-acucar').steps.length,2);
   assert.ok(find('margarita').ingredients.includes('20 ml de licor de laranja'));
-  assert.deepEqual(find('margarita').steps.slice(-3),['Molhar a borda do copo com limão.','Passar sal na borda do copo.','Adicionar o drink no copo.']);
+  assert.deepEqual(find('margarita').steps.slice(-3),['Molhar a borda do copo com limão.','Passar sal na borda do copo.','Adicionar o drink no copo com o gelo da coqueteleira.']);
   assert.deepEqual(find('cuba-libre').steps.slice(-2),['Completar com Coca-Cola.','Misturar devagar.']);
 });
 test('alterar uma medida no MD se reflete no site sem editar a interface',()=>{
   const updated=parseRecipes(md.replace('70 ml de gin','75 ml de gin'));
   assert.equal(updated.find(r=>r.id==='gin-tonica').ingredients[0],'75 ml de gin');
+});
+
+test('avisos vêm do Markdown, incluem guarnição e não contaminam os ingredientes ou etapas',()=>{
+  for (const r of recipes.filter(r=>r.number)) {
+    assert.ok(r.notes.some(note=>note.title.startsWith('Guarnição')), r.name);
+    assert.ok(!r.steps.some(step=>step.includes('Guarnição')), r.name);
+  }
+  assert.deepEqual(find('xarope-de-acucar').notes, []);
+  assert.ok(!find('sex-on-the-beach').notes.some(note=>note.text.includes('suco de pêssego')));
+  const updated=parseRecipes(md.replace('O grenadine entra bem devagar, pela borda do copo.','Adicionar lentamente pela borda.'));
+  assert.equal(updated.find(r=>r.id==='sex-on-the-beach').notes[0].text,'Adicionar lentamente pela borda.');
+});
+
+test('as variantes mostram fruta e medidas corretas nas etapas e preservam o gelo',()=>{
+  const smirnoff=find('caipiroska-smirnoff');
+  assert.match(smirnoff.fruitOptions[0].steps[0],/1 limão inteiro cortado em 4/);
+  assert.match(smirnoff.fruitOptions[1].steps[0],/3 morangos e 2\/4 de limão/);
+  assert.equal(smirnoff.steps[2],'Adicionar 60 ml de Vodka Smirnoff e 20 ml de xarope de açúcar.');
+  assert.match(find('maracujack').steps[0],/3 colheres de sopa de maracujá/);
+  for (const r of recipes.filter(r=>r.technique==='Coqueteleira')) {
+    assert.ok(r.steps.some(step=>step.includes('gelo da coqueteleira')),r.name);
+  }
+  const updated=parseRecipes(md.replace('1 dose da bebida correspondente (60 ml)','1 dose da bebida correspondente (65 ml)'));
+  assert.match(updated.find(r=>r.id==='caipiroska-smirnoff').fruitOptions[1].steps[2],/65 ml de Vodka Smirnoff/);
 });

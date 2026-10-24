@@ -9,7 +9,7 @@ Os ingredientes e preços abaixo foram transcritos do cardápio. As quantidades,
 | 1 | Frozen | Vodka, fruta da época, gelo e açúcar. | R$ 28,00 | [Receita recebida](#frozen) |
 | 2 | Daiquiri de Morango | Rum, morango, limão e açúcar. | R$ 30,00 | [Receita recebida](#daiquiri-de-morango) |
 | 3 | Maracujack | Jack Daniel’s, maracujá e açúcar. | R$ 32,00 | [Receita base](#caipirinhas-e-variantes) |
-| 4 | Sex on the Beach | Vodka, licor de pêssego, suco de laranja e grenadine. | R$ 30,00 | [Receita recebida](#sex-on-the-beach) |
+| 4 | Sex on the Beach | Vodka, suco de pêssego, suco de laranja e grenadine. | R$ 30,00 | [Receita recebida](#sex-on-the-beach) |
 | 5 | Gin Tônica | Gin, água tônica e limão. | R$ 30,00 | [Receita recebida](#gin-tônica) |
 | 6 | Gin Tropical | Gin, energético tropical e frutas. | R$ 35,00 | [Receita recebida](#gin-tropical) |
 | 7 | Mojito | Rum, limão, hortelã, açúcar e água com gás. | R$ 24,00 | [Receita recebida](#mojito) |
@@ -36,7 +36,11 @@ Os ingredientes e preços abaixo foram transcritos do cardápio. As quantidades,
 
 ### Modo de preparo
 
-1. Bater todos os ingredientes no liquidificador.
+1. Colocar no liquidificador 60 ml de vodka, 350 g de morango congelado, 100 g de gelo, 50 ml de limão, 500 ml de água e 5 colheres de açúcar. Bater tudo.
+
+### Avisos
+
+- Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Daiquiri de Morango
 
@@ -50,11 +54,15 @@ Os ingredientes e preços abaixo foram transcritos do cardápio. As quantidades,
 
 ### Modo de preparo
 
-1. Macerar os morangos e o limão.
+1. Macerar 3 morangos e 2/4 de limão (meio limão).
 2. Encher a coqueteleira de gelo.
-3. Adicionar a dose de rum e o xarope de açúcar.
+3. Adicionar 60 ml de rum e 20 ml de xarope de açúcar.
 4. Agitar a coqueteleira (shake).
-5. Montar no copo de caipirinha.
+5. Montar no copo de caipirinha, aproveitando o gelo da coqueteleira.
+
+### Avisos
+
+- Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Sex on the Beach
 
@@ -69,12 +77,15 @@ Os ingredientes e preços abaixo foram transcritos do cardápio. As quantidades,
 ### Modo de preparo
 
 1. Encher a coqueteleira de gelo.
-2. Adicionar a vodka e os sucos de pêssego e laranja.
+2. Adicionar 50 ml de vodka, 20 ml de suco de pêssego e 20 ml de suco de laranja.
 3. Agitar a coqueteleira (shake).
-4. Passar para o copo de Sex on the Beach.
-5. Adicionar o grenadine **bem devagar, pela borda do copo**.
+4. Passar para o copo de Sex on the Beach com o gelo da coqueteleira.
+5. Adicionar 5 a 10 ml de grenadine **bem devagar, pela borda do copo**.
 
-Observação: o cardápio informa licor de pêssego; a receita enviada usa suco de pêssego.
+### Avisos
+
+- Na finalização: O grenadine entra bem devagar, pela borda do copo.
+- Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Gin Tônica
 
@@ -89,9 +100,13 @@ Observação: o cardápio informa licor de pêssego; a receita enviada usa suco 
 ### Modo de preparo
 
 1. Pegar um copo de gin e encher de gelo.
-2. Adicionar o gin, o suco de limão e a água tônica.
+2. Adicionar 70 ml de gin, 20 ml de suco de limão e 1 latinha de água tônica.
 3. Misturar com uma colher.
 4. Adicionar as 2 rodelas de limão dentro do copo.
+
+### Avisos
+
+- Guarnição: Use as 2 rodelas de limão previstas na receita; apresentação a gosto.
 
 ## Gin Tropical
 
@@ -108,9 +123,14 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 ### Modo de preparo
 
 1. Pegar um copo de gin e encher de gelo.
-2. Adicionar o gin, o suco de laranja e o Red Bull Tropical.
+2. Adicionar 70 ml de gin, 20 ml de suco de laranja e 1 latinha de Red Bull Tropical.
 3. Misturar com uma colher.
 4. Adicionar as 2 rodelas de laranja dentro do copo.
+
+### Avisos
+
+- A troca do Tropical: Red Bull Tropical no lugar da tônica. Suco e rodelas de laranja no lugar do limão.
+- Guarnição: Use as 2 rodelas de laranja previstas na receita; apresentação a gosto.
 
 ## Mojito
 
@@ -125,14 +145,19 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 
 ### Modo de preparo
 
-1. Macerar o limão: **apenas apertar, sem girar o macerador**.
+1. Macerar 2/4 de limão (meio limão): **apenas apertar, sem girar o macerador**.
 2. Encher a coqueteleira de gelo.
-3. Adicionar o rum e o xarope de açúcar.
+3. Adicionar 60 ml de rum e 15 ml de xarope de açúcar.
 4. Adicionar as 4 folhas de hortelã **inteiras**.
 5. Agitar a coqueteleira (shake).
-6. Colocar no copo de mojito.
+6. Colocar no copo de mojito com o gelo da coqueteleira.
 7. Completar com água com gás.
 8. Misturar.
+
+### Avisos
+
+- Atenção ao limão e à hortelã: Aperte o limão sem girar o macerador. As 4 folhas de hortelã entram inteiras.
+- Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Negroni
 
@@ -147,9 +172,13 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 ### Modo de preparo
 
 1. Adicionar o gelo no copo.
-2. Adicionar o gin, o Campari e o vermute tinto.
+2. Adicionar 30 ml de gin, 30 ml de Campari e 30 ml de vermute tinto.
 3. Misturar.
-4. Adicionar a rodela de laranja.
+4. Adicionar 1 rodela de laranja.
+
+### Avisos
+
+- Guarnição: Use a rodela de laranja prevista na receita; apresentação a gosto.
 
 ## Moscow Mule
 
@@ -165,10 +194,15 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 ### Modo de preparo
 
 1. Adicionar o gelo no copo de Moscow Mule.
-2. Adicionar a vodka, o suco de limão e o xarope de açúcar.
+2. Adicionar 60 ml de vodka, 20 ml de suco de limão e 15 ml de xarope de açúcar.
 3. Misturar.
 4. Completar com água com gás, **deixando de 1 a 2 dedos de espaço**.
 5. Completar com a espuma de gengibre.
+
+### Avisos
+
+- Espaço para a espuma: Deixe de 1 a 2 dedos antes de completar com a espuma de gengibre.
+- Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Margarita
 
@@ -184,11 +218,16 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 ### Modo de preparo
 
 1. Colocar gelo na coqueteleira.
-2. Adicionar a tequila, os 20 ml de limão e o licor de laranja.
+2. Adicionar 60 ml de tequila, 20 ml de limão e 20 ml de licor de laranja.
 3. Agitar a coqueteleira (shake).
 4. Molhar a borda do copo com limão.
 5. Passar sal na borda do copo.
-6. Adicionar o drink no copo.
+6. Adicionar o drink no copo com o gelo da coqueteleira.
+
+### Avisos
+
+- Antes de servir: Molhe a borda do copo com limão e passe no sal antes de colocar o drink.
+- Guarnição opcional: Além da borda de sal prevista na receita, decore a gosto, da forma que preferir.
 
 ## Cuba Libre
 
@@ -202,11 +241,16 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 ### Modo de preparo
 
 1. Adicionar gelo na coqueteleira.
-2. Adicionar o rum e o limão.
+2. Adicionar 60 ml de rum e 20 ml de limão.
 3. Agitar a coqueteleira (shake).
-4. Passar para um copo.
+4. Passar para um copo com o gelo da coqueteleira.
 5. Completar com Coca-Cola.
 6. Misturar devagar.
+
+### Avisos
+
+- A Coca-Cola entra no copo: Bata apenas o rum e o limão com gelo. Depois complete o copo com Coca-Cola e misture devagar.
+- Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Receitas base
 
@@ -244,7 +288,11 @@ O Maracujack também segue esta proporção e preparo, usando Jack Daniel’s e 
 2. Encher a coqueteleira de gelo.
 3. Adicionar a dose da bebida correspondente e o xarope de açúcar.
 4. Agitar a coqueteleira (shake).
-5. Montar no copo de caipirinha.
+5. Montar no copo de caipirinha, aproveitando o gelo da coqueteleira.
+
+#### Avisos
+
+- Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ### Xarope de açúcar
 
@@ -255,5 +303,5 @@ O Maracujack também segue esta proporção e preparo, usando Jack Daniel’s e 
 
 #### Modo de preparo
 
-1. Ferver bem a água e retirar do fogo.
-2. Adicionar o açúcar aos poucos, mexendo até dissolver completamente.
+1. Ferver bem 750 ml de água e retirar do fogo.
+2. Adicionar 1 kg de açúcar aos poucos, mexendo até dissolver completamente.
