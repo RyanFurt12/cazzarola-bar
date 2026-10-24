@@ -40,7 +40,7 @@ Os ingredientes e preços abaixo foram transcritos do cardápio. As quantidades,
 
 ### Avisos
 
-- Guarnição opcional: Decore a gosto, da forma que preferir.
+- [Etapa 1] Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Daiquiri de Morango
 
@@ -62,7 +62,7 @@ Os ingredientes e preços abaixo foram transcritos do cardápio. As quantidades,
 
 ### Avisos
 
-- Guarnição opcional: Decore a gosto, da forma que preferir.
+- [Etapa 5] Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Sex on the Beach
 
@@ -80,12 +80,12 @@ Os ingredientes e preços abaixo foram transcritos do cardápio. As quantidades,
 2. Adicionar 50 ml de vodka, 20 ml de suco de pêssego e 20 ml de suco de laranja.
 3. Agitar a coqueteleira (shake).
 4. Passar para o copo de Sex on the Beach com o gelo da coqueteleira.
-5. Adicionar 5 a 10 ml de grenadine **bem devagar, pela borda do copo**.
+5. Adicionar 5 a 10 ml de grenadine.
 
 ### Avisos
 
-- Na finalização: O grenadine entra bem devagar, pela borda do copo.
-- Guarnição opcional: Decore a gosto, da forma que preferir.
+- [Etapa 5] Na finalização: Adicione o grenadine bem devagar, pela borda do copo.
+- [Etapa 5] Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Gin Tônica
 
@@ -106,7 +106,7 @@ Os ingredientes e preços abaixo foram transcritos do cardápio. As quantidades,
 
 ### Avisos
 
-- Guarnição: Use as 2 rodelas de limão previstas na receita; apresentação a gosto.
+- [Etapa 4] Guarnição: Apresentação a gosto.
 
 ## Gin Tropical
 
@@ -129,8 +129,7 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 
 ### Avisos
 
-- A troca do Tropical: Red Bull Tropical no lugar da tônica. Suco e rodelas de laranja no lugar do limão.
-- Guarnição: Use as 2 rodelas de laranja previstas na receita; apresentação a gosto.
+- [Etapa 4] Guarnição: Apresentação a gosto.
 
 ## Mojito
 
@@ -145,10 +144,10 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 
 ### Modo de preparo
 
-1. Macerar 2/4 de limão (meio limão): **apenas apertar, sem girar o macerador**.
+1. Macerar 2/4 de limão (meio limão).
 2. Encher a coqueteleira de gelo.
 3. Adicionar 60 ml de rum e 15 ml de xarope de açúcar.
-4. Adicionar as 4 folhas de hortelã **inteiras**.
+4. Adicionar as 4 folhas de hortelã.
 5. Agitar a coqueteleira (shake).
 6. Colocar no copo de mojito com o gelo da coqueteleira.
 7. Completar com água com gás.
@@ -156,8 +155,9 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 
 ### Avisos
 
-- Atenção ao limão e à hortelã: Aperte o limão sem girar o macerador. As 4 folhas de hortelã entram inteiras.
-- Guarnição opcional: Decore a gosto, da forma que preferir.
+- [Etapa 1] Cuidado com o limão: Apenas aperte, sem girar o macerador.
+- [Etapa 4] Cuidado com a hortelã: Use as folhas inteiras.
+- [Etapa 8] Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Negroni
 
@@ -178,7 +178,7 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 
 ### Avisos
 
-- Guarnição: Use a rodela de laranja prevista na receita; apresentação a gosto.
+- [Etapa 4] Guarnição: Apresentação a gosto.
 
 ## Moscow Mule
 
@@ -196,13 +196,13 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 1. Adicionar o gelo no copo de Moscow Mule.
 2. Adicionar 60 ml de vodka, 20 ml de suco de limão e 15 ml de xarope de açúcar.
 3. Misturar.
-4. Completar com água com gás, **deixando de 1 a 2 dedos de espaço**.
+4. Completar com água com gás.
 5. Completar com a espuma de gengibre.
 
 ### Avisos
 
-- Espaço para a espuma: Deixe de 1 a 2 dedos antes de completar com a espuma de gengibre.
-- Guarnição opcional: Decore a gosto, da forma que preferir.
+- [Etapa 4] Espaço para a espuma: Reserve de 1 a 2 dedos para a espuma de gengibre.
+- [Etapa 5] Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Margarita
 
@@ -226,8 +226,7 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 
 ### Avisos
 
-- Antes de servir: Molhe a borda do copo com limão e passe no sal antes de colocar o drink.
-- Guarnição opcional: Além da borda de sal prevista na receita, decore a gosto, da forma que preferir.
+- [Etapa 6] Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Cuba Libre
 
@@ -249,8 +248,8 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 
 ### Avisos
 
-- A Coca-Cola entra no copo: Bata apenas o rum e o limão com gelo. Depois complete o copo com Coca-Cola e misture devagar.
-- Guarnição opcional: Decore a gosto, da forma que preferir.
+- [Etapa 3] Cuidado com a Coca-Cola: A Coca-Cola entra apenas no copo, depois de bater.
+- [Etapa 6] Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Receitas base
 
@@ -292,7 +291,7 @@ O Maracujack também segue esta proporção e preparo, usando Jack Daniel’s e 
 
 #### Avisos
 
-- Guarnição opcional: Decore a gosto, da forma que preferir.
+- [Etapa 5] Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ### Xarope de açúcar
 

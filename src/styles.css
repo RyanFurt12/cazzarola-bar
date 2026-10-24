@@ -107,6 +107,9 @@ input::placeholder { color: var(--color-muted); opacity: 1; }
 .steps li::before { content: counter(recipe-step, decimal-leading-zero); color: var(--color-yellow); font-size: var(--text-sm); line-height: 1.7; flex-shrink: 0; font-variant-numeric: tabular-nums; }
 .steps li span { font-size: var(--text-md); line-height: 1.55; }
 .recipe-notes { display: grid; gap: var(--space-md); margin-top: var(--space-lg); }
+.recipe-notes:empty { display: none; }
+.step-body { min-width: 0; }
+.steps .recipe-notes { margin-top: var(--space-sm); }
 .guided .recipe-notes { margin: 0 0 var(--space-lg); }
 .care-note { border-left: 3px solid var(--color-yellow); padding-left: var(--space-md); }
 .care-note strong { display: block; font-size: var(--text-sm); margin-bottom: var(--space-2xs); }

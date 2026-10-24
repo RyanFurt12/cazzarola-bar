@@ -5,10 +5,15 @@ function readRecipe(section) {
   const ingredients = section.match(/### Ingredientes\s*\n([\s\S]*?)(?=\n###|$)/)?.[1] ?? '';
   const preparation = section.match(/### Modo de preparo\s*\n([\s\S]*?)(?=\n###|\nObservação:|$)/)?.[1] ?? '';
   const warnings = section.match(/### Avisos\s*\n([\s\S]*?)(?=\n###|$)/)?.[1] ?? '';
+  const steps = [...preparation.matchAll(/^\d+\. (.+)$/gm)].map(m => plain(m[1]));
+  const notes = [...warnings.matchAll(/^- \[Etapa (\d+)\] ([^:]+): (.+)$/gm)].map(m => ({step:Number(m[1]),title:plain(m[2]),text:plain(m[3])}));
+  if (notes.length !== [...warnings.matchAll(/^- /gm)].length || notes.some(note=>note.step<1 || note.step>steps.length)) {
+    throw new Error('Cada aviso deve indicar uma etapa existente: [Etapa N].');
+  }
   return {
     ingredients: [...ingredients.matchAll(/^- (.+)$/gm)].map(m => plain(m[1])),
-    steps: [...preparation.matchAll(/^\d+\. (.+)$/gm)].map(m => plain(m[1])),
-    notes: [...warnings.matchAll(/^- ([^:]+): (.+)$/gm)].map(m => ({title:plain(m[1]),text:plain(m[2])}))
+    steps,
+    notes
   };
 }
 

@@ -46,6 +46,7 @@ Executar `npm run build` e servir a pasta `dist/` em uma hospedagem estática. N
 - Checklist de ingredientes e preparo guiado com avanço, retorno e reinício.
 - Link direto de cada receita e busca na URL, com suporte ao histórico do navegador.
 - Medidas nas etapas de preparo e avisos centralizados no Markdown, exibidos na consulta e no modo guiado.
+- Cada aviso usa `[Etapa N]` no Markdown e aparece junto dessa etapa; a guarnição fica na finalização.
 - Uso do gelo da coqueteleira ao transferir os drinks para o copo e notas de guarnição a gosto.
 - No celular, a lista recolhe ao escolher um drink; o preparo guiado aparece antes dos ingredientes.
 - Receitas disponíveis também sem JavaScript e para baixar em Markdown.

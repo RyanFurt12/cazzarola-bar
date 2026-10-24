@@ -41,7 +41,7 @@
     $('result-count').textContent=`${list.length} ${list.length===1?'receita encontrada':'receitas encontradas'}`;
     $('recipe-list').innerHTML=list.length ? list.map(r => `<a href="?view=${state.view}&drink=${r.id}" class="recipe-link${r.ready?'':' pending'}" data-recipe="${r.id}"${r.id===state.id?' aria-current="true"':''}><span class="number">${r.number ? String(r.number).padStart(2,'0') : icon('cup')}</span><span><span class="recipe-name">${esc(r.name)}</span><span class="recipe-base">${esc(r.base)}${r.ready?'':' (receita pendente)'}</span></span>${favorites.has(r.id)?icon('star'):r.ready?icon('chevron'):icon('clock')}</a>`).join('') : `<div class="empty-state"><h3>Nenhuma receita encontrada</h3><p>Tente buscar pelo nome do drink.</p><button type="button" class="text-button" id="clear-filters">Limpar busca</button></div>`;
   }
-  const renderNotes = recipe => recipe.notes.map(note=>`<aside class="care-note"><strong>${esc(note.title)}</strong><p>${esc(note.text)}</p></aside>`).join('');
+  const renderNotes = (recipe, stepNumber) => recipe.notes.filter(note=>note.step===stepNumber).map(note=>`<aside class="care-note"><strong>${esc(note.title)}</strong><p>${esc(note.text)}</p></aside>`).join('');
   const stepsFor = recipe => recipe.fruitOptions?.[state.fruit]?.steps ?? recipe.steps;
   function renderRecipe() {
     $('recipe').classList.toggle('is-guided',guided);
@@ -54,13 +54,12 @@
       ${r.fruitOptions?.length>1?`<div class="fruit-choice"><label for="fruit">Versão da receita</label><select id="fruit">${r.fruitOptions.map((option,i)=>`<option value="${i}"${i===state.fruit?' selected':''}>${esc(option.name)}</option>`).join('')}</select></div>`:''}
       <div class="recipe-controls"><button type="button" id="guide-toggle" class="primary-button">${icon('play')}<span>Começar preparo guiado</span></button><span class="recipe-meta">${steps.length} ${steps.length===1?'etapa':'etapas'} de preparo</span></div>
       <div class="recipe-columns"><section class="ingredient-ticket" aria-labelledby="ingredients-title"><h3 id="ingredients-title">Separe os ingredientes</h3><p class="ticket-intro">Marque o que já está na bancada.</p><ul class="ingredient-list">${ingredients.map((ingredient,i)=>`<li><label><input type="checkbox" data-ingredient="${i}"${checked.has(i)?' checked':''}><span>${esc(ingredient)}</span></label></li>`).join('')}</ul><p class="ingredient-progress" id="ingredient-progress" role="status">${checked.size} de ${ingredients.length} ingredientes separados</p>${ingredients.some(i=>i.includes('xarope de açúcar'))?'<a href="?view=bases&drink=xarope-de-acucar" class="syrup-reference" data-syrup>Como fazer o xarope de açúcar</a>':''}</section>
-      <section class="preparation" aria-labelledby="preparation-title"><h3 id="preparation-title">Como preparar</h3><ol class="steps" id="all-steps">${steps.map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol><div class="guided" id="guided" hidden></div>${`<div class="recipe-notes" id="normal-notes"${guided?' hidden':''}>${renderNotes(r)}</div>`}</section></div>`}`;
+      <section class="preparation" aria-labelledby="preparation-title"><h3 id="preparation-title">Como preparar</h3><ol class="steps" id="all-steps">${steps.map((s,i)=>`<li><div class="step-body"><span>${esc(s)}</span><div class="recipe-notes">${renderNotes(r,i+1)}</div></div></li>`).join('')}</ol><div class="guided" id="guided" hidden></div></section></div>`}`;
     if (guided) renderGuide();
   }
   function renderGuide() {
     const r=selected(), steps=stepsFor(r);
     $('recipe').classList.toggle('is-guided',guided);
-    $('normal-notes').hidden=guided;
     $('all-steps').hidden=guided;
     $('guided').hidden=!guided;
     $('preparation-title').hidden=guided;
@@ -70,7 +69,7 @@
     $('guide-toggle').setAttribute('aria-controls','guided');
     if (!guided) return;
     const done=step>=steps.length;
-    $('guided').innerHTML=done?`<div class="finished">${icon('check')}<h3>${r.category==='Bases'?'Preparo concluído.':'Drink pronto para servir.'}</h3><div class="recipe-notes">${renderNotes(r)}</div><p>Você concluiu as ${steps.length} ${steps.length===1?'etapa':'etapas'} da receita.</p><button type="button" class="secondary-button" id="restart">Preparar de novo</button></div>`:`<div class="guided-head"><h3>Preparo guiado</h3><span>Etapa ${step+1} de ${steps.length}</span></div><progress value="${step}" max="${steps.length}" aria-label="Progresso do preparo"></progress><p class="current-step" id="current-step" tabindex="-1">${esc(steps[step])}</p><div class="recipe-notes">${renderNotes(r)}</div><div class="guided-actions"><button type="button" class="secondary-button" id="previous-step"${step===0?' disabled':''}>Voltar</button><button type="button" class="primary-button" id="next-step">${step===steps.length-1?'Concluir preparo':'Próxima etapa'}</button></div>`;
+    $('guided').innerHTML=done?`<div class="finished">${icon('check')}<h3>${r.category==='Bases'?'Preparo concluído.':'Drink pronto para servir.'}</h3><p>Você concluiu as ${steps.length} ${steps.length===1?'etapa':'etapas'} da receita.</p><button type="button" class="secondary-button" id="restart">Preparar de novo</button></div>`:`<div class="guided-head"><h3>Preparo guiado</h3><span>Etapa ${step+1} de ${steps.length}</span></div><progress value="${step}" max="${steps.length}" aria-label="Progresso do preparo"></progress><p class="current-step" id="current-step" tabindex="-1">${esc(steps[step])}</p><div class="recipe-notes">${renderNotes(r,step+1)}</div><div class="guided-actions"><button type="button" class="secondary-button" id="previous-step"${step===0?' disabled':''}>Voltar</button><button type="button" class="primary-button" id="next-step">${step===steps.length-1?'Concluir preparo':'Próxima etapa'}</button></div>`;
   }
   function renderShell() {
     $('search').value=state.query;

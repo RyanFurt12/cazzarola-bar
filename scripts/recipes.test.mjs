@@ -26,8 +26,8 @@ test('conserva as instruções específicas e separa a receita do xarope',()=>{
   assert.match(find('frozen').steps[0],/60 ml de vodka.*350 g de morango.*500 ml de água.*Bater tudo/);
   assert.ok(find('sex-on-the-beach').ingredients.includes('20 ml de suco de pêssego'));
   assert.equal(find('mojito').steps.length,8);
-  assert.match(find('mojito').steps[0],/sem girar/);
-  assert.match(find('moscow-mule').steps[3],/1 a 2 dedos/);
+  assert.ok(find('mojito').notes.some(note=>note.step===1 && /sem girar/.test(note.text)));
+  assert.ok(find('moscow-mule').notes.some(note=>note.step===4 && /1 a 2 dedos/.test(note.text)));
   assert.deepEqual(find('xarope-de-acucar').ingredients,['1 kg de açúcar','750 ml de água']);
   assert.equal(find('xarope-de-acucar').steps.length,2);
   assert.ok(find('margarita').ingredients.includes('20 ml de licor de laranja'));
@@ -46,8 +46,25 @@ test('avisos vêm do Markdown, incluem guarnição e não contaminam os ingredie
   }
   assert.deepEqual(find('xarope-de-acucar').notes, []);
   assert.ok(!find('sex-on-the-beach').notes.some(note=>note.text.includes('suco de pêssego')));
-  const updated=parseRecipes(md.replace('O grenadine entra bem devagar, pela borda do copo.','Adicionar lentamente pela borda.'));
+  const updated=parseRecipes(md.replace('Adicione o grenadine bem devagar, pela borda do copo.','Adicionar lentamente pela borda.'));
   assert.equal(updated.find(r=>r.id==='sex-on-the-beach').notes[0].text,'Adicionar lentamente pela borda.');
+});
+
+test('avisos apontam para a etapa correta e os cuidados não se repetem no texto da etapa',()=>{
+  for (const r of recipes) {
+    for (const note of r.notes) {
+      assert.ok(note.step>=1 && note.step<=r.steps.length,r.name);
+      if (note.title.startsWith('Guarnição')) assert.equal(note.step,r.steps.length,r.name);
+    }
+  }
+  const mojito=find('mojito');
+  assert.deepEqual(mojito.notes.map(note=>note.step),[1,4,8]);
+  assert.doesNotMatch(mojito.steps[0],/sem girar/);
+  assert.doesNotMatch(mojito.steps[3],/inteiras/);
+  assert.doesNotMatch(find('sex-on-the-beach').steps[4],/bem devagar/);
+  assert.equal(find('sex-on-the-beach').notes[0].step,5);
+  assert.equal(find('cuba-libre').notes[0].step,3);
+  assert.throws(()=>parseRecipes(md.replace('[Etapa 1] Cuidado com o limão','[Etapa 99] Cuidado com o limão')),/etapa existente/);
 });
 
 test('as variantes mostram fruta e medidas corretas nas etapas e preservam o gelo',()=>{
