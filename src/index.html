@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0D0D0D">
+  <meta name="description" content="O caderno de receitas do bar Cazzarola: ingredientes, medidas e preparo guiado de cada drink da casa.">
+  <title>Caderno do Bar | Cazzarola</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Permanent+Marker&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para a receita</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Cazzarola, início"><img src="assets/logo.png" width="80" height="80" alt="Cazzarola Pizza Bar do Parque"></a>
+      <nav aria-label="Navegação principal">
+        <a href="?view=drinks" id="nav-drinks" aria-current="page">Receitas de drinks</a>
+        <a href="?view=bases" id="nav-bases">Preparos base</a>
+      </nav>
+      <span class="team-label">Na medida da casa.</span>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title"><span>Caderno do bar</span></h1>
+        <p>As medidas da casa, do primeiro gelo ao último detalhe.</p>
+      </div>
+      <p class="recipe-count"><strong id="ready-count">16</strong><span>receitas para preparar<br><span id="pending-count">Todos os drinks da casa</span></span></p>
+    </section>
+    <div class="workbench" id="workbench" hidden>
+      <aside class="catalog" aria-label="Encontrar uma receita">
+        <div class="catalog-top"><h2 id="catalog-title">Escolha seu drink</h2><span id="total-count">16</span><button type="button" class="text-button catalog-toggle" id="catalog-toggle" aria-expanded="true" aria-controls="catalog-body">Ocultar lista</button></div>
+        <div id="catalog-body">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <input id="search" type="search" name="receita" autocomplete="off" placeholder="Buscar drink ou ingrediente" aria-label="Buscar drink ou ingrediente">
+        </div>
+        <div class="filter-row">
+          <label class="sr-only" for="category">Filtrar por bebida</label>
+          <select id="category"><option value="Todos">Todas as bebidas</option><option>Vodka</option><option>Gin</option><option>Rum</option><option>Caipirinhas</option><option>Outros</option></select>
+          <button type="button" id="favorites-filter" class="icon-button" aria-label="Mostrar favoritos" aria-pressed="false" title="Mostrar favoritos"></button>
+        </div>
+        <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+        <div class="recipe-list" id="recipe-list"></div>
+        <div class="catalog-foot"><span>O segredo está na medida.</span><a href="?view=bases&drink=xarope-de-acucar" id="syrup-link">Ver xarope de açúcar</a></div>
+        </div>
+      </aside>
+      <article class="recipe" id="recipe" aria-label="Receita selecionada"></article>
+    </div>
+    <noscript><p>Consulte as receitas abaixo. Ative o JavaScript para usar a busca e o preparo guiado.</p><div class="fallback"><!-- FALLBACK --></div></noscript>
+    <p id="load-error" hidden>Não foi possível abrir as receitas. <a href="receitas.md">Consultar o caderno de receitas</a>.</p>
+  </main>
+  <footer class="footer container"><span>Cazzarola Pizza Bar do Parque</span><span>Feito para quem faz o drink.</span><a href="receitas.md" download>Baixar receitas</a></footer>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  <!-- RECIPES_DATA -->
+</body>
+</html>
