@@ -41,7 +41,7 @@ export function parseRecipes(md) {
         .replace('o xarope de açúcar', `${syrupAmount} de xarope de açúcar`))}));
       recipe.ingredients = [`${spiritAmount} de ${spirit}`, fruitOptions[0]?.text ?? 'Fruta: quantidade a informar', `${syrupAmount} de xarope de açúcar`, 'Gelo para encher a coqueteleira'];
       recipe.steps = fruitOptions[0]?.steps ?? baseSteps;
-      recipe.notes = baseRecipe.notes;
+      recipe.notes = baseRecipe.notes.filter(note=>!maracuja || note.title!=='Troca de fruta');
     }
     const baseName = spirit ?? ({frozen:'Vodka','daiquiri-de-morango':'Rum','sex-on-the-beach':'Vodka','gin-tonica':'Gin','gin-tropical':'Gin',mojito:'Rum',negroni:'Gin','moscow-mule':'Vodka',margarita:'Tequila','cuba-libre':'Rum'})[id];
     const technique = id === 'frozen' ? 'Liquidificador' : ['gin-tonica','gin-tropical','negroni','moscow-mule'].includes(id) ? 'Direto no copo' : 'Coqueteleira';

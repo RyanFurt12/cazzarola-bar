@@ -14,24 +14,18 @@
     const view = params.get('view') === 'bases' ? 'bases' : 'drinks';
     const candidates=recipes.filter(r => view==='bases' ? r.category==='Bases' : r.number);
     const selected=candidates.find(r => r.id===params.get('drink')) ?? candidates.find(r => r.id==='gin-tonica') ?? candidates[0];
-    const fruit=Math.min(Math.max(Number.parseInt(params.get('fruit') ?? '0',10) || 0,0),(selected.fruitOptions?.length ?? 1)-1);
-    return {view,id:selected.id,query:params.get('q') ?? '',fruit};
+    return {view,id:selected.id,query:params.get('q') ?? ''};
   };
   const syncURL = (push=false) => {
     const params=new URLSearchParams();
     params.set('view',state.view); params.set('drink',state.id);
     if(state.query) params.set('q',state.query);
-    if(state.fruit) params.set('fruit',String(state.fruit));
     history[push?'pushState':'replaceState'](null,'',`?${params}`);
   };
   const selected = () => recipes.find(r => r.id===state.id);
   const announce = message => { $('announcement').textContent=message; };
   const resetProgress = () => { checked=new Set(); guided=false; step=0; };
-  const ingredientsFor = recipe => {
-    const result=[...recipe.ingredients];
-    if(recipe.fruitOptions?.length) result[1]=recipe.fruitOptions[state.fruit].text;
-    return result;
-  };
+  const ingredientsFor = recipe => recipe.ingredients;
   function listRecipes() {
     const query=normalize(state.query.trim());
     const list=recipes.filter(r => (state.view==='bases' ? r.category==='Bases' : Boolean(r.number)) && normalize(r.name).includes(query));
@@ -42,7 +36,7 @@
     $('recipe-list').innerHTML=list.length ? list.map(r => `<a href="?view=${state.view}&drink=${r.id}" class="recipe-link${r.ready?'':' pending'}" data-recipe="${r.id}"${r.id===state.id?' aria-current="true"':''}><span class="number">${r.number ? String(r.number).padStart(2,'0') : icon('cup')}</span><span><span class="recipe-name">${esc(r.name)}</span><span class="recipe-base">${esc(r.base)}${r.ready?'':' (receita pendente)'}</span></span>${favorites.has(r.id)?icon('star'):r.ready?icon('chevron'):icon('clock')}</a>`).join('') : `<div class="empty-state"><h3>Nenhuma receita encontrada</h3><p>Tente buscar pelo nome do drink.</p><button type="button" class="text-button" id="clear-filters">Limpar busca</button></div>`;
   }
   const renderNotes = (recipe, stepNumber) => recipe.notes.filter(note=>note.step===stepNumber).map(note=>`<aside class="care-note"><strong>${esc(note.title)}</strong><p>${esc(note.text)}</p></aside>`).join('');
-  const stepsFor = recipe => recipe.fruitOptions?.[state.fruit]?.steps ?? recipe.steps;
+  const stepsFor = recipe => recipe.steps;
   function renderRecipe() {
     $('recipe').classList.toggle('is-guided',guided);
     const r=selected(), ingredients=ingredientsFor(r), isFavorite=favorites.has(r.id);
@@ -51,7 +45,6 @@
       <h2 tabindex="-1" id="recipe-title">${esc(r.name)}</h2>
       <p class="recipe-subtitle">${esc(r.ready ? r.category==='Bases'?'O preparo que entra nas receitas da casa.':r.base+' como base. Confira as medidas e siga o preparo.' : r.menu)}</p>
       ${!r.ready ? `<div class="pending-state"><h3>Esta receita ainda vai chegar.</h3><p>Os ingredientes estão no cardápio, mas as medidas e o modo de preparo ainda não foram informados.</p><button type="button" class="secondary-button" id="show-ready">Ver uma receita disponível</button></div>` : `
-      ${r.fruitOptions?.length>1?`<div class="fruit-choice"><label for="fruit">Versão da receita</label><select id="fruit">${r.fruitOptions.map((option,i)=>`<option value="${i}"${i===state.fruit?' selected':''}>${esc(option.name)}</option>`).join('')}</select></div>`:''}
       <div class="recipe-controls"><button type="button" id="guide-toggle" class="primary-button">${icon('play')}<span>Começar preparo guiado</span></button><span class="recipe-meta">${steps.length} ${steps.length===1?'etapa':'etapas'} de preparo</span></div>
       <div class="recipe-columns"><section class="ingredient-ticket" aria-labelledby="ingredients-title"><h3 id="ingredients-title">Separe os ingredientes</h3><p class="ticket-intro">Marque o que já está na bancada.</p><ul class="ingredient-list">${ingredients.map((ingredient,i)=>`<li><label><input type="checkbox" data-ingredient="${i}"${checked.has(i)?' checked':''}><span>${esc(ingredient)}</span></label></li>`).join('')}</ul><p class="ingredient-progress" id="ingredient-progress" role="status">${checked.size} de ${ingredients.length} ingredientes separados</p>${ingredients.some(i=>i.includes('xarope de açúcar'))?'<a href="?view=bases&drink=xarope-de-acucar" class="syrup-reference" data-syrup>Como fazer o xarope de açúcar</a>':''}</section>
       <section class="preparation" aria-labelledby="preparation-title"><h3 id="preparation-title">Como preparar</h3><ol class="steps" id="all-steps">${steps.map((s,i)=>`<li><div class="step-body"><span>${esc(s)}</span><div class="recipe-notes">${renderNotes(r,i+1)}</div></div></li>`).join('')}</ol><div class="guided" id="guided" hidden></div></section></div>`}`;
@@ -82,7 +75,7 @@
   }
   function openRecipe(id, push=true) {
     const recipe=recipes.find(r=>r.id===id); if(!recipe)return;
-    state.id=id;state.view=recipe.category==='Bases'?'bases':'drinks';state.fruit=0;
+    state.id=id;state.view=recipe.category==='Bases'?'bases':'drinks';
     if(state.view==='bases') {state.query='';}
     resetProgress();syncURL(push);renderShell();
     $('recipe-title').focus({preventScroll:true});
@@ -100,7 +93,7 @@
     const syrup=event.target.closest('[data-syrup],#syrup-link');
     if(syrup) {event.preventDefault();openRecipe('xarope-de-acucar');return;}
     const nav=event.target.closest('#nav-drinks,#nav-bases');
-    if(nav) {event.preventDefault();state={view:nav.id==='nav-bases'?'bases':'drinks',id:nav.id==='nav-bases'?'xarope-de-acucar':'gin-tonica',query:'',fruit:0};resetProgress();syncURL(true);renderShell();return;}
+    if(nav) {event.preventDefault();state={view:nav.id==='nav-bases'?'bases':'drinks',id:nav.id==='nav-bases'?'xarope-de-acucar':'gin-tonica',query:''};resetProgress();syncURL(true);renderShell();return;}
     const button=event.target.closest('button'); if(!button)return;
     if(button.id==='catalog-toggle') toggleCatalog(button.getAttribute('aria-expanded')!=='true');
     if(button.id==='clear-filters') {state.query='';syncURL();renderShell();$('search').focus();}
@@ -121,7 +114,6 @@
   $('search').addEventListener('input',event=>{state.query=event.target.value;syncURL();listRecipes();});
   $('recipe').addEventListener('change',event=>{
     if(event.target.matches('[data-ingredient]')) {const i=Number(event.target.dataset.ingredient);event.target.checked?checked.add(i):checked.delete(i);$('ingredient-progress').textContent=`${checked.size} de ${ingredientsFor(selected()).length} ingredientes separados`;}
-    if(event.target.id==='fruit') {state.fruit=Number(event.target.value);resetProgress();syncURL();renderRecipe();$('fruit').focus();}
   });
   window.addEventListener('popstate',()=>{state=readURL();resetProgress();renderShell();});
   state=readURL();

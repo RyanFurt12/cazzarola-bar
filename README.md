@@ -42,7 +42,7 @@ Executar `npm run build` e servir a pasta `dist/` em uma hospedagem estática. N
 
 - Busca pelo nome do drink, sem exigir acentos.
 - Drinks favoritos marcados com estrela e salvos neste navegador.
-- Medidas e etapas das receitas fornecidas, com versões só de limão ou morango com limão nas caipirinhas.
+- Medidas e etapas das receitas fornecidas, com limão como padrão nas caipirinhas, saquerinha e caipiroskas e aviso de troca de fruta a gosto.
 - Checklist de ingredientes e preparo guiado com avanço, retorno e reinício.
 - Link direto de cada receita e busca na URL, com suporte ao histórico do navegador.
 - Medidas nas etapas de preparo e avisos centralizados no Markdown, exibidos na consulta e no modo guiado.

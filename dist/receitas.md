@@ -257,7 +257,9 @@ Mesma base da Gin Tônica, substituindo a água tônica por Red Bull Tropical e 
 
 Usar a mesma composição e o mesmo preparo do Daiquiri de Morango, substituindo o rum pela bebida de cada variante.
 
-O Maracujack também segue esta proporção e preparo, usando Jack Daniel’s e maracujá.
+Caipirinha, saquerinha e caipiroskas usam a versão só de limão como padrão. A fruta pode ser trocada conforme a preferência.
+
+O Maracujack segue esta proporção e preparo, usando Jack Daniel’s e maracujá; o aviso de troca de fruta das versões de limão não se aplica a ele.
 
 #### Bebida por variante
 
@@ -275,7 +277,7 @@ O Maracujack também segue esta proporção e preparo, usando Jack Daniel’s e 
 - 1 dose da bebida correspondente (60 ml)
 - Frutas conforme a versão:
   - Morango com limão: 3 morangos e 2/4 de limão (meio limão).
-  - Só limão: 1 limão inteiro cortado em 4, sem outra fruta.
+  - Só limão: 1 limão inteiro cortado em 4.
   - Maracujack: 3 colheres de sopa de maracujá.
   - Outras frutas: quantidades a informar.
 - 20 ml de [xarope de açúcar](#xarope-de-açúcar)
@@ -291,6 +293,7 @@ O Maracujack também segue esta proporção e preparo, usando Jack Daniel’s e 
 
 #### Avisos
 
+- [Etapa 1] Troca de fruta: Você pode substituir o limão pela fruta que preferir.
 - [Etapa 5] Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ### Xarope de açúcar

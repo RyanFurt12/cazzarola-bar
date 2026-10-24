@@ -17,9 +17,19 @@ test('aplica a base às variantes sem inventar as quantidades de fruta',()=>{
   for(const id of ['caipirinha','saquerinha','caipiroska-smirnoff','caipiroska-absolut','caipiroska-busca-vida']) {
     const r=find(id);
     assert.equal(r.steps.length,5);
-    assert.equal(r.fruitOptions[0].text,'1 limão inteiro cortado em 4, sem outra fruta');
+    assert.equal(r.fruitOptions[0].text,'1 limão inteiro cortado em 4');
     assert.equal(r.fruitOptions[1].text,'3 morangos e 2/4 de limão (meio limão)');
   }
+});
+test('limão é o padrão da família de caipirinhas e o aviso de troca não se aplica ao Maracujack',()=>{
+  for (const id of ['caipirinha','saquerinha','caipiroska-smirnoff','caipiroska-absolut','caipiroska-busca-vida']) {
+    const recipe=find(id);
+    assert.equal(recipe.ingredients[1],'1 limão inteiro cortado em 4');
+    assert.equal(recipe.steps[0],'Macerar 1 limão inteiro cortado em 4.');
+    assert.ok(recipe.notes.some(note=>note.step===1 && note.title==='Troca de fruta'));
+  }
+  assert.ok(!find('maracujack').notes.some(note=>note.title==='Troca de fruta'));
+  assert.equal(find('maracujack').ingredients[1],'3 colheres de sopa de maracujá');
 });
 test('conserva as instruções específicas e separa a receita do xarope',()=>{
   assert.equal(find('frozen').ingredients[0],'1 dose de vodka (60 ml)');

@@ -84,8 +84,6 @@ input::placeholder { color: var(--color-muted); opacity: 1; }
 .secondary-button:hover { background: var(--color-paper-3); }
 .text-button { padding: var(--space-xs); min-height: 44px; background: var(--color-clear); color: var(--color-muted); font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 4px; }
 .text-button:hover { color: var(--color-ink); }
-.fruit-choice { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-sm); font-size: var(--text-sm); padding-top: var(--space-lg); }
-.fruit-choice select { color: var(--color-ink); background: var(--color-paper-2); border: 1px solid var(--color-field-edge); border-radius: var(--radius-input); min-height: 44px; padding-inline: var(--space-sm); font-size: var(--text-sm); }
 .recipe-columns { display: grid; grid-template-columns: minmax(225px,0.8fr) minmax(0,1.2fr); gap: var(--space-xl); align-items: start; }
 .ingredient-ticket { background: var(--color-ticket); color: var(--color-ticket-ink); color-scheme: light; padding: var(--space-lg); border-radius: 2px; position: relative; }
 .ingredient-ticket::after { content: ''; position: absolute; bottom: -8px; left: 0; right: 0; height: 8px; background: var(--color-ticket); clip-path: polygon(0 0,100% 0,100% 100%,98% 0,96% 100%,94% 0,92% 100%,90% 0,88% 100%,86% 0,84% 100%,82% 0,80% 100%,78% 0,76% 100%,74% 0,72% 100%,70% 0,68% 100%,66% 0,64% 100%,62% 0,60% 100%,58% 0,56% 100%,54% 0,52% 100%,50% 0,48% 100%,46% 0,44% 100%,42% 0,40% 100%,38% 0,36% 100%,34% 0,32% 100%,30% 0,28% 100%,26% 0,24% 100%,22% 0,20% 100%,18% 0,16% 100%,14% 0,12% 100%,10% 0,8% 100%,6% 0,4% 100%,2% 0,0 100%); }
