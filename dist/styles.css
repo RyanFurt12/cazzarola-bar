@@ -145,9 +145,9 @@ progress::-moz-progress-bar { background: var(--color-yellow); }
   .brand img { width: 64px; height: 64px; }
   .topbar nav { gap: var(--space-lg); flex: 1; justify-content: flex-end; }
   .topbar nav a { font-size: var(--text-sm); }
-  .intro { padding-block: var(--space-lg); }
+  .intro { padding-block: var(--space-md); }
   .intro h1 { font-size: 2.25rem; padding: var(--space-sm) var(--space-md); }
-  .intro p:not(.recipe-count) { font-size: var(--text-sm); max-width: 30ch; }
+  .intro p:not(.recipe-count) { display: none; }
   .recipe-count { display: none; }
   .workbench { display: block; }
   .catalog { border-right: 0; padding: var(--space-lg) 0; }
@@ -155,7 +155,7 @@ progress::-moz-progress-bar { background: var(--color-yellow); }
   .catalog-top > span { margin-left: auto; margin-right: var(--space-sm); }
   .catalog-toggle { display: inline-flex; }
   .mobile-collapsed { display: none; }
-  .recipe-list { max-height: 260px; margin-top: var(--space-xs); }
+  .recipe-list { max-height: min(420px, 55svh); margin-top: var(--space-xs); }
   .recipe-link { min-height: 64px; }
   .recipe-base, .recipe-link .number, .result-count { font-size: var(--text-sm); }
   .catalog-foot { display: none; }
