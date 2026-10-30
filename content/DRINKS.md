@@ -36,11 +36,12 @@ Os ingredientes e preços abaixo foram transcritos do cardápio. As quantidades,
 
 ### Modo de preparo
 
-1. Colocar no liquidificador 60 ml de vodka, 350 g de morango congelado, 100 g de gelo, 50 ml de limão, 500 ml de água e 5 colheres de açúcar. Bater tudo.
+1. Colocar no liquidificador 60 ml de vodka, 350 g de morango congelado, 100 g de gelo, 50 ml de limão, 500 ml de água e 5 colheres de açúcar. 
+2. Bater tudo, e passar para um copo.
 
 ### Avisos
 
-- [Etapa 1] Guarnição opcional: Decore a gosto, da forma que preferir.
+- [Etapa 2] Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Daiquiri de Morango
 
@@ -68,23 +69,22 @@ Os ingredientes e preços abaixo foram transcritos do cardápio. As quantidades,
 
 ### Ingredientes
 
-- 50 ml de vodka
-- 20 ml de suco de pêssego
-- 20 ml de suco de laranja
+- 80 ml de vodka
+- 40 ml de suco de pêssego
+- 40 ml de suco de laranja
 - 5 a 10 ml de grenadine
 - Gelo para encher a coqueteleira
 
 ### Modo de preparo
 
 1. Encher a coqueteleira de gelo.
-2. Adicionar 50 ml de vodka, 20 ml de suco de pêssego e 20 ml de suco de laranja.
+2. Adicionar 80 ml de vodka, 40 ml de suco de pêssego e 40 ml de suco de laranja.
 3. Agitar a coqueteleira (shake).
 4. Passar para o copo de Sex on the Beach com o gelo da coqueteleira.
-5. Adicionar 5 a 10 ml de grenadine.
+5. Adicionar 5 a 10 ml de grenadine DEVAGAR pela borda do copo.
 
 ### Avisos
 
-- [Etapa 5] Na finalização: Adicione o grenadine bem devagar, pela borda do copo.
 - [Etapa 5] Guarnição opcional: Decore a gosto, da forma que preferir.
 
 ## Gin Tônica
